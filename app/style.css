@@ -1,0 +1,173 @@
+/* Deal Beacon — midnight-sale theme: near-black page, amber accent, white
+   deal cards so prices stay readable at a glance, on a phone or a desktop. */
+:root {
+  --bg: #14101c;
+  --bg2: #1d1729;
+  --ink: #f4f1ea;
+  --muted: #b9b2c4;
+  --amber: #ffb020;
+  --amber-dark: #c77f00;
+  --card: #fffdf8;
+  --card-ink: #221c2e;
+  --card-muted: #6b6378;
+  --line: #e4ddcf;
+  --green: #0d7a4a;
+  --green-bg: #d9f2e4;
+  --blue: #175cd3;
+  --blue-bg: #dfeaff;
+  --grey-bg: #ece7f2;
+  --red: #c81e3a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--amber); }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 20px 6px;
+}
+.brand { font-size: 24px; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+.brand::first-letter { color: var(--amber); }
+.top-note { color: var(--muted); font-size: 13px; }
+main { max-width: 1180px; margin: 0 auto; padding: 10px 20px 30px; }
+.hero { padding: 14px 0 6px; }
+.kicker { color: var(--amber); font-weight: 700; letter-spacing: 1.5px; font-size: 13px; margin: 0 0 6px; }
+h1 { font-size: 40px; line-height: 1.1; margin: 0 0 10px; letter-spacing: -1px; }
+.lede { color: var(--muted); max-width: 720px; margin: 0 0 18px; font-size: 17px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.stats div {
+  background: var(--bg2);
+  border: 1px solid #342c46;
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-width: 110px;
+}
+.stats strong { display: block; font-size: 24px; color: var(--amber); }
+.stats span { font-size: 12px; color: var(--muted); }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  background: var(--bg2);
+  border: 1px solid #342c46;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 16px 0 10px;
+}
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.controls label.search { flex: 1 1 260px; }
+.controls input, .controls select {
+  font: inherit;
+  color: var(--ink);
+  background: #241d33;
+  border: 1px solid #4a4060;
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.controls input:focus, .controls select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+.chips button {
+  font: inherit;
+  font-size: 13px;
+  background: var(--bg2);
+  color: var(--ink);
+  border: 1px solid #4a4060;
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+}
+.chips button.on { background: var(--amber); color: #221600; border-color: var(--amber); font-weight: 700; }
+.count { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+.clear-row { margin: 0 0 12px; }
+.clear-row button {
+  font: inherit;
+  font-size: 13px;
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.card {
+  background: var(--card);
+  color: var(--card-ink);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.store { background: #221c2e; color: #fff; font-weight: 700; font-size: 12px; border-radius: 6px; padding: 3px 8px; }
+.cat { color: var(--card-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.off { margin-left: auto; background: var(--red); color: #fff; font-weight: 800; font-size: 14px; border-radius: 6px; padding: 3px 8px; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card h3 a { color: var(--card-ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.prices { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+.was { color: var(--card-muted); text-decoration: line-through; font-size: 16px; }
+.save { color: var(--green); font-weight: 700; font-size: 14px; }
+.verdict-line { margin: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.verdict { font-size: 12px; font-weight: 800; letter-spacing: 0.5px; border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+.v0 { background: #1a7f4b; color: #fff; }
+.v1 { background: var(--green-bg); color: var(--green); }
+.v2 { background: var(--blue-bg); color: var(--blue); }
+.v3 { background: var(--grey-bg); color: #5b5470; }
+.blurb { font-size: 13px; color: var(--card-muted); }
+.note { margin: 0; font-size: 14px; }
+.meta { margin: 0; font-size: 12px; color: var(--card-muted); }
+.buy {
+  margin-top: auto;
+  display: inline-block;
+  background: var(--amber);
+  color: #221600;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+.buy:hover { background: #ffc44d; }
+.empty { background: var(--bg2); border: 1px solid #342c46; border-radius: 12px; padding: 24px; color: var(--muted); }
+.method { color: var(--muted); font-size: 13px; margin: 22px 0 0; max-width: 760px; }
+.detail { background: var(--card); color: var(--card-ink); border-radius: 16px; padding: 26px; max-width: 760px; }
+.detail h2 { margin: 4px 0 12px; font-size: 28px; line-height: 1.2; }
+.detail h3 { margin: 20px 0 6px; font-size: 16px; }
+.crumbs { margin: 0; font-size: 13px; color: var(--card-muted); }
+.crumbs a { color: var(--amber-dark); }
+.prices.big .price { font-size: 40px; }
+.prices.big .was { font-size: 20px; }
+.prices.big .off { background: var(--red); color: #fff; font-weight: 800; border-radius: 6px; padding: 4px 10px; font-size: 16px; }
+.save-line { font-weight: 700; margin: 6px 0 0; }
+.detail .note, .detail .meta { font-size: 15px; }
+.buy.big { margin-top: 14px; font-size: 17px; padding: 12px 22px; }
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  h1 { font-size: 30px; }
+  .top-note { display: none; }
+  .stats div { min-width: 0; flex: 1 1 30%; padding: 8px 10px; }
+  .stats strong { font-size: 19px; }
+  .detail { padding: 18px; }
+  .detail h2 { font-size: 23px; }
+  .prices.big .price { font-size: 32px; }
+}
